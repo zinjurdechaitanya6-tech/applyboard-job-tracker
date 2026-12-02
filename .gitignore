@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+apps/*/.env
+apps/*/.env.local
+apps/*/.env.*.local
+!.env.example
+!apps/*/.env.example
+
+# Local uploads & data
+uploads/
+apps/api/uploads/
+data/
+*.db
+*.sqlite
+
+# Python / NLP
+apps/nlp/.venv/
+apps/nlp/__pycache__/
+**/__pycache__/
+*.pyc
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store

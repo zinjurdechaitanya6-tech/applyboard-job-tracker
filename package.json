@@ -1,0 +1,26 @@
+{
+  "name": "applyboard-monorepo",
+  "version": "2.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "npm --workspace=apps/api run start:dev & npm --workspace=apps/web run dev",
+    "dev:api": "npm --workspace=apps/api run start:dev",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "build": "npm --workspace=apps/api run build && npm --workspace=apps/web run build",
+    "lint": "npm --workspace=apps/api run lint && npm --workspace=apps/web run lint",
+    "typecheck": "npm --workspace=apps/api run typecheck && npm --workspace=apps/web run typecheck",
+    "test": "npm --workspace=apps/api run test && npm --workspace=apps/web run test",
+    "db:generate": "npm --workspace=apps/api run prisma:generate",
+    "db:migrate": "npm --workspace=apps/api run prisma:migrate",
+    "db:seed": "npm --workspace=apps/api run prisma:seed",
+    "legacy:start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}

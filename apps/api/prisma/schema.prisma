@@ -1,0 +1,176 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ApplicationStage {
+  SAVED
+  APPLIED
+  OA
+  SCREEN
+  TECH
+  HM
+  OFFER
+  REJECT
+  WITHDRAWN
+  ACCEPTED
+}
+
+enum DocumentKind {
+  RESUME
+  COVER_LETTER
+  PORTFOLIO
+  OTHER
+}
+
+model User {
+  id           String        @id @default(uuid())
+  email        String        @unique
+  name         String
+  passwordHash String
+  weeklyGoal   Int           @default(5)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  companies    Company[]
+  contacts     Contact[]
+  applications Application[]
+  tasks        Task[]
+  documents    Document[]
+  notes        Note[]
+}
+
+model Company {
+  id             String        @id @default(uuid())
+  userId         String
+  name           String
+  normalizedName String
+  website        String?
+  industry       String?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  contacts       Contact[]
+  applications   Application[]
+
+  @@unique([userId, normalizedName])
+  @@index([userId])
+}
+
+model Contact {
+  id          String        @id @default(uuid())
+  userId      String
+  companyId   String?
+  name        String
+  email       String?
+  phone       String?
+  roleTitle   String?
+  linkedinUrl String?
+  notes       String?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company      Company?      @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  applications Application[]
+
+  @@index([userId])
+  @@index([companyId])
+}
+
+model Application {
+  id              String           @id @default(uuid())
+  userId          String
+  companyId       String
+  contactId       String?
+  role            String
+  stage           ApplicationStage @default(APPLIED)
+  statusNote      String?
+  location        String?
+  source          String?
+  url             String?
+  salaryNotes     String?
+  jobDescription  String?
+  extractedSkills String[]         @default([])
+  tags            String[]         @default([])
+  appliedAt       DateTime?
+  respondedAt     DateTime?
+  followUpAt      DateTime?
+  stageUpdatedAt  DateTime         @default(now())
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company         Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  contact         Contact?         @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  tasks           Task[]
+  documents       Document[]
+  notes           Note[]
+
+  @@index([userId])
+  @@index([userId, stage])
+  @@index([companyId])
+}
+
+model Task {
+  id              String       @id @default(uuid())
+  userId          String
+  applicationId   String?
+  title           String
+  description     String?
+  kind            String       @default("Follow-up")
+  dueAt           DateTime?
+  completed       Boolean      @default(false)
+  completedAt     DateTime?
+  reminderJobId   String?
+  reminderSentAt  DateTime?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  application     Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([userId, completed])
+  @@index([applicationId])
+}
+
+model Document {
+  id              String       @id @default(uuid())
+  userId          String
+  applicationId   String?
+  kind            DocumentKind @default(RESUME)
+  originalName    String
+  mimeType        String
+  sizeBytes       Int
+  storageProvider String       @default("local")
+  storageKey      String
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  application     Application? @relation(fields: [applicationId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([applicationId])
+}
+
+model Note {
+  id            String       @id @default(uuid())
+  userId        String
+  applicationId String
+  content       String
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  application   Application  @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([applicationId])
+}
