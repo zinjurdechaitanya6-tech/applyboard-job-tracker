@@ -85,19 +85,31 @@ Interactive Swagger documentation is available at `http://localhost:4000/docs` w
 
 ## Screenshots
 
-Place your screenshots in the `images/` directory using the filenames below to render them automatically in this section:
+### Web Interface
 
-### Dashboard Overview
-![Dashboard Overview](images/dashboard.png)
+#### Dashboard Overview
+![Dashboard Overview](images/Web%20Interface/Dashboard%20screenshot.png)
 
-### Kanban Pipeline Board
-![Kanban Pipeline Board](images/kanban-board.png)
+#### Applications Pipeline
+![Applications Pipeline](images/Web%20Interface/Application%20screenshot.png)
 
-### AI Resume Tailor
-![AI Resume Tailor](images/resume-tailor.png)
+#### Tasks and Reminders
+![Tasks and Reminders](images/Web%20Interface/Task%20Sceenshot.png)
+
+#### AI Resume Tailor
+![AI Resume Tailor](images/Web%20Interface/Resume%20Tailor%20Screenshot.png)
 
 ### Swagger API Documentation
-![Swagger API Documentation](images/swagger-docs.png)
+
+![Swagger API 1](images/Swagger%20API/API%201.png)
+![Swagger API 2](images/Swagger%20API/API%202.png)
+![Swagger API 3](images/Swagger%20API/API%203.png)
+![Swagger API 4](images/Swagger%20API/API%204.png)
+![Swagger API 5](images/Swagger%20API/API%205.png)
+
+### GitHub Repository
+
+![GitHub Repository](images/Github/Github%20Screenshot.png)
 
 ## Local Setup and Installation
 
